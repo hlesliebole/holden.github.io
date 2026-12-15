@@ -1,13 +1,13 @@
 ---
 title: "San Diego's long records, one year at a time"
 date: 2026-10-30
-tags: [visualization, climate, sea-level, ocean-temperature, rainfall]
-summary: "Four animations of San Diego's longest daily records: air temperature since 1875, Scripps Pier water temperature since 1917, tide-gauge sea level since 1906, and rainfall since 1872. Each year is added as one curve, with a running leaderboard and the distribution of the last 30 years."
+tags: [visualization, climate, sea-level, ocean-temperature, rainfall, waves]
+summary: "Five animations of San Diego's long daily records: air temperature since 1875, Scripps Pier water temperature since 1917, tide-gauge sea level since 1906, rainfall since 1872, and offshore wave height since 1979. Each year is added as one curve, with a running leaderboard and the distribution of the last 30 years."
 math: false
 ---
 
 These animations characterize the annual variability and long-term changes in air temperature,
-rainfall, sea level, and ocean temperature for over a century of data in San Diego. Each frame adds one year. The
+rainfall, sea level, ocean temperature and waves in San Diego, most of them over a century long. Each frame adds one year. The
 left panel draws that year's seasonal cycle as one curve, colored from blue (early) to red
 (recent), with the current year in black, and keeps a leaderboard of the top years so far.
 The right panel shows the distribution of daily values over the trailing 30 years, against
@@ -98,14 +98,41 @@ totals. The wettest is 1883–84 at 26.06 in, then 1940–41 and 2004–05. The 
 30-year mean is 9.12 in, against 9.94 in for the first 30 water years. Water year
 2026–27 has 1.54 in through October 26, eighth of 155 for that date.
 
+## Waves, 1979–2026
+
+<figure class="wide">
+<video controls muted loop playsinline preload="none" poster="/assets/notes/sd-annual-cycle/san_diego_waves.jpg">
+<source src="/assets/notes/sd-annual-cycle/san_diego_waves.mp4" type="video/mp4">
+</video>
+<figcaption>Daily mean significant wave height at 32.5°N, 117.5°W, about 25 km southwest of Point Loma, ECMWF ERA5 hourly reanalysis, mean of the 24 hourly values of each UTC day. 15-day running mean. Data through September 30, 2026.</figcaption>
+</figure>
+
+No wave measurement off San Diego is as long as the other records here, so this one comes
+from ERA5, a weather-model reconstruction constrained by observations. Significant wave height is roughly the
+average height of the largest third of the waves. ERA5 goes back to 1940, but the
+animation starts in 1979. Before then ERA5 had no satellite data, and the buoys of that
+era are themselves too inconsistent to check it against. Since 2004 its daily values at this point
+follow the San Clemente Basin buoy (NDBC 46086) and the Point Loma South buoy (NDBC 46232)
+with a correlation of 0.965, and their long-term means agree to within 0.06 m.
+
+Waves are largest from December through April (a monthly mean of 1.53 m in February and
+March) and smallest in August (1.17 m). The two highest years are 1998 (1.57 m) and 1983
+(1.55 m), the years of the 1997–98 and 1982–83 El Niño winters. The distribution has changed little: the
+trailing 30-year mean is 1.34 m, against 1.38 m for 1979–2008, a difference within the
+drift between ERA5 and the buoys since 2004 (up to 0.03 m per decade). January through
+September 2026 is, with the same months of 2015, the calmest on record: 1.22 m against
+1.23 m. The San Clemente Basin buoy ranks the same months of 2026 second-calmest of its
+19 years, behind 2015.
+
 ## Checks
 
-The pipeline has thirteen synthetic tests. Each feeds a constructed series with a known
+The pipeline has fourteen synthetic tests. Each feeds a constructed series with a known
 answer through the same routines that make the figures, and each was broken on purpose
 once to confirm it fails. They cover the smoothing, the leap-day handling, the
 monthly-mean rule, the partial-year ranking, the shift to NOAA's monthly means, the
 water-year totals, and the 24-hour daily mean. The air record's calendar-year means match
-NOAA's adjusted record to within 0.002 °F in all 141 years both can rank.
+NOAA's adjusted record to within 0.002 °F in all 141 years both can rank. The wave record was
+checked against the two buoys named in its section.
 
 The top leaderboard values were recomputed by a separate route: 2015 sea level from
 monthly means of the raw hourly heights, and the wettest water years from a second copy of
@@ -113,10 +140,12 @@ the rain record obtained through NOAA's ACIS service. That copy matches the GHCN
 used here on all 62,047 days they share.
 
 What these figures do not show: trends with uncertainties, an attribution of any of these
-changes, or any homogenization of the water temperature, sea level or rain records. The air
+changes, or any homogenization of the water temperature, sea level, rain or wave records. The air
 record's homogenization is NOAA's, applied as described above, not one I have checked break
 by break.
 
 *Updated October 30, 2026: the first version of this page corrected only the 1976–85
 Lindbergh break. The air record now follows NOAA's full homogenization, which changed its
 leaderboard values and moved 2026 from third to first.*
+
+*Updated December 15, 2026: added the waves section.*
